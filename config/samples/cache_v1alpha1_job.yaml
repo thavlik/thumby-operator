@@ -1,0 +1,9 @@
+apiVersion: cache.beebs.dev/v1alpha1
+kind: Job
+metadata:
+  labels:
+    app.kubernetes.io/name: thumby-operator
+    app.kubernetes.io/managed-by: kustomize
+  name: job-sample
+spec:
+  # TODO(user): Add fields here

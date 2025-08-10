@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-operator
+  labels:
+    control-plane: controller-manager
+spec:
+  replicas: {{ .Values.operator.replicas }}
+  selector:
+    matchLabels:
+      control-plane: controller-manager
+  template:
+    metadata:
+      labels:
+        control-plane: controller-manager
+    spec:
+      serviceAccountName: {{ .Release.Name }}-operator
+      {{- if .Values.imagePullSecrets }}
+      imagePullSecrets:
+{{ toYaml .Values.imagePullSecrets | indent 8 }}
+      {{- end }}
+      containers:
+        - name: manager
+          image: {{ .Values.operator.image }}
+          imagePullPolicy: {{ .Values.operator.imagePullPolicy }}
+          command:
+            - /manager
+          args:
+            - "--leader-elect"
+          env:
+            - name: POD_NAMESPACE
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.namespace
+            - name: JOB_IMAGE
+              value: {{ .Values.operator.job.image }}
+          {{- if .Values.operator.imagePullSecret }}
+            - name: JOB_IMAGE_PULL_SECRET
+              value: {{ .Values.operator.job.imagePullSecret }}
+          {{- end }}
+          {{- if .Values.operator.resources }}
+          resources:
+{{ toYaml .Values.operator.resources | indent 12 }}
+          {{- end }}
+

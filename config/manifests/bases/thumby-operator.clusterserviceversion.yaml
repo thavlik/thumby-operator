@@ -1,0 +1,50 @@
+apiVersion: operators.coreos.com/v1alpha1
+kind: ClusterServiceVersion
+metadata:
+  annotations:
+    alm-examples: '[]'
+    capabilities: Basic Install
+  name: thumby-operator.v0.0.0
+  namespace: placeholder
+spec:
+  apiservicedefinitions: {}
+  customresourcedefinitions:
+    owned:
+    - description: Job is the Schema for the jobs API.
+      displayName: Job
+      kind: Job
+      name: jobs.cache.beebs.dev
+      version: v1alpha1
+  description: thumby
+  displayName: Thumby Operator
+  icon:
+  - base64data: ""
+    mediatype: ""
+  install:
+    spec:
+      deployments: null
+    strategy: ""
+  installModes:
+  - supported: false
+    type: OwnNamespace
+  - supported: false
+    type: SingleNamespace
+  - supported: false
+    type: MultiNamespace
+  - supported: true
+    type: AllNamespaces
+  keywords:
+  - thumbnail
+  - renderer
+  - headless
+  - chrome
+  - firefox
+  - pdf
+  links:
+  - name: Thumby Operator
+    url: https://thumby-operator.domain
+  maturity: alpha
+  provider:
+    name: thavlik
+    url: https://beebs.dev
+  version: 0.0.0

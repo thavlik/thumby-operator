@@ -1,0 +1,107 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.18.0
+  name: jobs.cache.beebs.dev
+spec:
+  group: cache.beebs.dev
+  names:
+    kind: Job
+    listKind: JobList
+    plural: jobs
+    singular: job
+  scope: Namespaced
+  versions:
+  - name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        description: Job is the Schema for the jobs API.
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: JobSpec defines the desired state of Job.
+            properties:
+              redis:
+                properties:
+                  key:
+                    type: string
+                  secret:
+                    type: string
+                required:
+                - key
+                - secret
+                type: object
+              s3:
+                properties:
+                  bucket:
+                    type: string
+                  endpoint:
+                    type: string
+                  key:
+                    type: string
+                  region:
+                    type: string
+                  secret:
+                    type: string
+                required:
+                - bucket
+                type: object
+              thumbnail:
+                properties:
+                  format:
+                    type: string
+                  height:
+                    type: integer
+                  highlight:
+                    type: string
+                  page:
+                    type: integer
+                  path:
+                    type: string
+                  width:
+                    type: integer
+                required:
+                - path
+                type: object
+            required:
+            - redis
+            - s3
+            - thumbnail
+            type: object
+          status:
+            description: JobStatus defines the observed state of Job.
+            properties:
+              completedAt:
+                type: string
+              error:
+                type: string
+              failedAt:
+                type: string
+              phase:
+                type: string
+              startedAt:
+                type: string
+            type: object
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

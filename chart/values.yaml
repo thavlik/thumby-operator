@@ -1,0 +1,11 @@
+imagePullSecrets: []
+
+operator:
+  image: thavlik/thumby-operator:latest
+  job:
+    image: thavlik/chatomt-referencery:latest
+    imagePullSecret: regcred
+  imagePullPolicy: Always
+  logLevel: debug
+  replicas: 1
+  resources: {}
